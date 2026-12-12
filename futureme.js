@@ -15,6 +15,7 @@
    13. App Startup
 ========================================== */
 
+
 /* ========== 1. DOM ELEMENTS ========== */
 
 const photoSlots = document.querySelectorAll(".photo-slot");
@@ -133,6 +134,10 @@ function showSaveStatus(text) {
     }, duration);
 }
 
+function resizeFutureNote() {
+    futureNote.style.height = "auto";
+    futureNote.style.height = futureNote.scrollHeight + "px";
+}
 
 /* ========== 4. FILE SYSTEM ========== */
 
@@ -194,6 +199,7 @@ function clearWorkspace() {
 
     planningTitle.value = "";
     futureNote.value = "";
+    resizeFutureNote();
     budgetInput.value = "";
     currencySelect.value = "$";
 
@@ -218,6 +224,7 @@ function loadCurrentFile() {
 
     planningTitle.value = file.planningTitle || "";
     futureNote.value = file.futureNote || "";
+    resizeFutureNote();
     budgetInput.value = file.budget || "";
     currencySelect.value = file.currency || "$";
 
@@ -785,6 +792,8 @@ planningTitle.addEventListener("input", function () {
 
 futureNote.addEventListener("input", function () {
     ensureCurrentFile();
+
+    resizeFutureNote();
 
     const file = getCurrentFile();
     const currentTime = formatClock(new Date());
